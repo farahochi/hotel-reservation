@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison d'Hôte - Accueil</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <ul class="menu">
+            <li><a href="./reservation/reservation.html">Réservation</a></li>
+            <li><a href="./contact/contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <h1 class="logo">Ma Maison d'Hôte</h1>
+    <header class="hero">
+        <h1>Bienvenue chez nous !</h1>
+        <p>Profitez du calme et de la beauté de la Tunisie.</p>
+    </header>
+
+    <section class="promo-section">
+        <h2>Nos Offres Spéciales</h2>
+        <div class="promo-container">
+            <div class="card-promo">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400" alt="Chambre Luxe">
+                <span class="badge">-30%</span>
+                <p>Suite Royale</p>
+            </div>
+            <div class="card-promo">
+                <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400" alt="Salon">
+                <span class="badge">-25%</span>
+                <p>Salon Détente</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="carousel-section">
+        <h2>Découvrez nos lieux</h2>
+        <div class="carousel">
+            <img id="slide" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600" alt="Slide">
+        </div>
+    </section>
+
+    <section class="tarifs-section">
+        <h2>Nos Tarifs de Base (TND)</h2>
+        <div class="table-container">
+            <table class="tarifs-table">
+                <thead>
+                    <tr>
+                        <th>Type de Chambre</th>
+                        <th>Tarif Nuitée (Basse Saison)</th>
+                        <th>Tarif Nuitée (Haute Saison)</th>
+                        <th>Inclus</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Chambre Standard (1-2 pers.)</td>
+                        <td>120 TND</td>
+                        <td>180 TND</td>
+                        <td>Petit Déjeuner</td>
+                    </tr>
+                    <tr>
+                        <td>Chambre Supérieure (2-3 pers.)</td>
+                        <td>150 TND</td>
+                        <td>220 TND</td>
+                        <td>Petit Déjeuner + Accueil</td>
+                    </tr>
+                    <tr>
+                        <td>Suite Royale (4 pers.)</td>
+                        <td>250 TND</td>
+                        <td>350 TND</td>
+                        <td>Demi-pension</td>
+                    </tr>
+                    <tr>
+                        <td>Lit Supplémentaire</td>
+                        <td>30 TND</td>
+                        <td>45 TND</td>
+                        <td>---</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+    <footer>
+        <p>&copy; 2025 - Réservation Maison d'Hôte</p>
+    </footer>
+
+    <script>
+        let images = [
+            "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600",
+            "https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600",
+            "https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=600"
+        ];
+        let i = 0;
+        function changeImage() {
+            document.getElementById('slide').src = images[i];
+            if (i < images.length - 1) { i++; } else { i = 0; }
+            setTimeout(changeImage, 2500);
+        }
+        window.onload = changeImage;
+    </script>
+</body>
+
+</html>

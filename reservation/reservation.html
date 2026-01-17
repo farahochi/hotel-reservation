@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation</title>
+    <link rel="stylesheet" href="reservation.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="../home.html" class="btn-nav">← Accueil</a>
+        <h1>Espace Réservation</h1>
+    </header>
+
+    <div class="main-content">
+
+        <div id="liste-gouvernorats">
+            <h2>Choisissez un Gouvernorat</h2>
+            <div class="cards-container">
+                <div class="card" onclick="choisirGouvernorat('Tunis')">
+                    <h3>Tunis</h3>
+                    <p>La Capitale historique</p>
+                </div>
+                <div class="card" onclick="choisirGouvernorat('Sousse')">
+                    <h3>Sousse</h3>
+                    <p>La perle du Sahel</p>
+                </div>
+                <div class="card" onclick="choisirGouvernorat('Nabeul')">
+                    <h3>Nabeul</h3>
+                    <p>Les belles plages</p>
+                </div>
+                <div class="card" onclick="choisirGouvernorat('Tozeur')">
+                    <h3>Tozeur</h3>
+                    <p>Le grand sud</p>
+                </div>
+                <div class="card" onclick="choisirGouvernorat('Jendouba')">
+                    <h3>Jendouba</h3>
+                    <p>Nature et archéologie</p>
+                </div>
+                <div class="card" onclick="choisirGouvernorat('Kef')">
+                    <h3>Le Kef</h3>
+                    <p>L'histoire des montagnes</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="liste-maisons" style="display: none;">
+            <button onclick="retourGouvernorats()" class="btn-small">← Retour</button>
+            <h2 id="titre-maisons">Maisons disponibles</h2>
+            <div class="cards-container" id="container-maisons-cards">
+            </div>
+        </div>
+
+        <div id="formulaire-reservation" style="display: none;">
+            <button onclick="retourMaisons()" class="btn-small">← Retour</button>
+            <h2>Finaliser la réservation : <span id="nom-maison-selected"></span></h2>
+
+            <form class="form-resa">
+                <h3>Informations Personnelles</h3>
+                <input type="text" placeholder="Nom" required>
+                <input type="text" placeholder="Prénom" required>
+                <input type="text" placeholder="Adresse" required>
+                <input type="email" placeholder="Email" required>
+                <input type="tel" maxlength="8" placeholder="Numéro de téléphone" required>
+
+                <h3>Détails du séjour</h3>
+                <label>Date début :</label>
+                <input type="date" required>
+                <label>Date fin :</label>
+                <input type="date" required>
+
+                <label>Nombre d'adultes :</label>
+                <select>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4+</option>
+                </select>
+
+                <label>Nombre d'enfants :</label>
+                <select>
+                    <option>0</option>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3+</option>
+                </select>
+
+                <h3>Repas</h3>
+                <div class="radio-group">
+                    <input type="radio" name="repas" id="petitdej" value="petitdej" checked>
+                    <label for="petitdej">Petit Déjeuner</label>
+
+                    <input type="radio" name="repas" id="complet" value="complet">
+                    <label for="complet">Déjeuner Complet</label>
+                </div>
+
+                <button type="submit" class="btn-confirmer">Confirmer la réservation</button>
+            </form>
+        </div>
+
+    </div>
+    <div id="toast">✅ Réservation confirmée avec succès !</div>
+    <script>
+        const maisonsData = {
+            'Tunis': [
+                { nom: "Dar El Medina", img: "../src/img/tunis/dar-el-mdina.jpg" },
+                { nom: "Villa Carthage", img: "../src/img/tunis/villa-carthage.jpg" }
+            ],
+            'Sousse': [
+                { nom: "Dar Antoni", img: "../src/img/sousse/dar-antonia.jpg" },
+                { nom: "Maison Sousse Centre", img: "../src/img/sousse/maison-sousse.jpg" }
+            ],
+            'Nabeul': [
+                { nom: "Dar Sabri", img: "../src/img/nabeul/dar-sabri.jpg" }
+            ],
+            'Tozeur': [
+                { nom: "Dar Hi", img: "../src/img/tozeur/dar-hi.jpg" }
+            ],
+            'Jendouba': [
+                { nom: "Dar Aïn Draham", img: "../src/img/jendouba/dar-ain-drahem.jpeg" },
+                { nom: "Gîte de Tabarka", img: "../src/img/jendouba/gite-tabarka.jpg" }
+            ],
+            'Kef': [
+                { nom: "Maison du Kef", img: "../src/img/kef/maison-du-kef.jpg" }
+            ]
+        };
+
+        const divGouv = document.getElementById('liste-gouvernorats');
+        const divMaisons = document.getElementById('liste-maisons');
+        const divForm = document.getElementById('formulaire-reservation');
+        const containerMaisons = document.getElementById('container-maisons-cards');
+        const titreMaisons = document.getElementById('titre-maisons');
+        const spanNomMaison = document.getElementById('nom-maison-selected');
+
+        // Fonction 1 : Afficher les maisons d'un gouvernorat
+        function choisirGouvernorat(ville) {
+            // Masquer les gouvernorats, afficher les maisons
+            divGouv.style.display = 'none';
+            divMaisons.style.display = 'block';
+            titreMaisons.innerText = "Maisons disponibles à " + ville;
+
+            // Vider la liste précédente
+            containerMaisons.innerHTML = "";
+
+            // Récupérer la liste des maisons pour cette ville
+            let liste = maisonsData[ville];
+
+            if (liste) {
+                // Créer le HTML pour chaque maison
+                liste.forEach(maison => {
+                    let card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <img src="${maison.img}" alt="${maison.nom}" style="width:100%; border-radius:5px;">
+                        <h3>${maison.nom}</h3>
+                        <button class="btn-reserver" onclick="ouvrirFormulaire('${maison.nom}')">Réserver</button>
+                    `;
+                    containerMaisons.appendChild(card);
+                });
+            } else {
+                containerMaisons.innerHTML = "<p>Aucune maison disponible ici pour le moment.</p>";
+            }
+        }
+
+        // Fonction 2 : Ouvrir le formulaire
+        function ouvrirFormulaire(nomMaison) {
+            divMaisons.style.display = 'none';
+            divForm.style.display = 'block';
+            spanNomMaison.innerText = nomMaison;
+        }
+
+        // Fonctions de retour
+        function retourGouvernorats() {
+            divMaisons.style.display = 'none';
+            divGouv.style.display = 'block';
+        }
+
+        function retourMaisons() {
+            divForm.style.display = 'none';
+            divMaisons.style.display = 'block';
+        }
+
+        const form = document.querySelector('.form-resa');
+
+        // On écoute l'événement "submit" (quand on clique sur confirmer)
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // Empêche la page de se recharger
+
+            // Sélectionne l'élément toast
+            var x = document.getElementById("toast");
+
+            // Ajoute la classe "show" pour le rendre visible
+            x.className = "show";
+
+            setTimeout(function () {
+                x.className = x.className.replace("show", "");
+
+                form.reset();
+                window.location.href = "../home.html";
+            }, 1500);
+        });
+    </script>
+
+</body>
+
+</html>

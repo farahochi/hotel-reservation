@@ -1,0 +1,242 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  display: block;
+  margin: 0;
+}
+
+header {
+  background-color: #333;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  color: white;
+  margin: 0;
+  font-size: 24px;
+}
+
+.btn-nav {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: normal;
+  padding: 5px 10px;
+  transition: color 0.3s;
+}
+
+.btn-nav:hover {
+  color: #ddd;
+  text-decoration: underline;
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  width: 400px;
+  margin: 30px auto;
+}
+
+.btn-retour {
+  text-decoration: none;
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 20px;
+  display: inline-block;
+}
+
+h1 {
+  color: #333;
+  text-align: center;
+}
+
+.form-contact {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.btn-envoyer {
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn-envoyer:hover {
+  background-color: #218838;
+}
+
+#toast {
+  visibility: hidden;
+  min-width: 280px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 5px;
+  padding: 16px;
+  max-width: 90%;
+  position: fixed;
+  z-index: 1000;
+  left: 50%;
+  top: 30px;
+  font-size: 17px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#toast.show {
+  visibility: visible;
+  pointer-events: auto;
+  -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+  animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+@-webkit-keyframes fadein {
+  from {
+    top: 0;
+    opacity: 0;
+  }
+  to {
+    top: 30px;
+    opacity: 1;
+  }
+}
+
+@keyframes fadein {
+  from {
+    top: 0;
+    opacity: 0;
+  }
+  to {
+    top: 30px;
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes fadeout {
+  from {
+    top: 30px;
+    opacity: 1;
+  }
+  to {
+    top: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes fadeout {
+  from {
+    top: 30px;
+    opacity: 1;
+  }
+  to {
+    top: 0;
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------ */
+/*                   RESPONSIVE DESIGN                    */
+/* ------------------------------------------------------ */
+
+/* TABLETTES (≤ 768px) */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  header h1 {
+    font-size: 20px;
+  }
+
+  .btn-nav {
+    font-size: 16px;
+  }
+
+  .container {
+    width: 90%;
+    padding: 20px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 14px;
+  }
+
+  .btn-envoyer {
+    font-size: 15px;
+    padding: 12px;
+  }
+}
+
+/* SMARTPHONES (≤ 480px) */
+@media (max-width: 480px) {
+  header {
+    padding: 10px;
+  }
+
+  header h1 {
+    font-size: 18px;
+  }
+
+  .container {
+    width: 90%;
+    padding: 15px;
+    margin: 15px auto;
+  }
+
+  label {
+    font-size: 14px;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .btn-envoyer {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  #toast {
+    min-width: 240px;
+    transform: translateX(-50%);
+    font-size: 15px;
+  }
+}

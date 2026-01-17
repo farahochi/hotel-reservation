@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Réclamation</title>
+    <link rel="stylesheet" href="contact.css">
+</head>
+
+<body>
+    <header>
+        <a href="../home.html" class="btn-nav">← Accueil</a>
+        <h1>Espace Contact</h1>
+    </header>
+
+    <div class="container">
+
+        <h1>Contactez-nous</h1>
+        <p>Une question ou une réclamation ? Remplissez ce formulaire.</p>
+
+        <form action="#" class="form-contact">
+            <label>Nom :</label>
+            <input type="text" placeholder="Votre nom" required>
+
+            <label>Email :</label>
+            <input type="email" placeholder="Votre email" required>
+
+            <label>Sujet :</label>
+            <select>
+                <option>Information générale</option>
+                <option>Réclamation</option>
+                <option>Partenariat</option>
+            </select>
+
+            <label>Message :</label>
+            <textarea rows="5" placeholder="Votre message..." required></textarea>
+
+            <button type="submit" class="btn-envoyer">Envoyer</button>
+        </form>
+    </div>
+<div id="toast">✅ Message envoyé avec succès !</div>
+<script>
+    const formContact = document.querySelector('.form-contact');
+    const toast = document.getElementById('toast');
+
+    formContact.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        toast.className = "show";
+
+        setTimeout(function () {
+            toast.className = toast.className.replace("show", "");
+            formContact.reset();
+            window.location.href = "../home.html";
+        }, 2000);
+    });
+</script>
+</body>
+
+</html>
